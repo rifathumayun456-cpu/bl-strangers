@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bl-strangers-api",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-19",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "SITE_ORIGIN": "https://blstrangers.site.je"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bl-strangers-db",
+      "database_id": "3fdbda6e-01a0-4666-8822-0e8f6ffa3c5a"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "MATCHMAKER", "class_name": "Matchmaker" },
+      { "name": "CHAT_ROOM", "class_name": "ChatRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Matchmaker", "ChatRoom"] }
+  ]
+}
